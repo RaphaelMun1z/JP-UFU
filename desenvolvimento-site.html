@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desenvolvimento Web | UFU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Model Viewer for 3D Objects -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+                    colors: { ufu: { blue: '#005c9e', dark: '#003b66' } },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Swiper Customization */
+        .swiper-button-next, .swiper-button-prev {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .swiper-pagination-bullet {
+            background: #fff;
+            opacity: 0.5;
+        }
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: #2563eb; /* blue-600 */
+        }
+        
+        /* Model Viewer Customization */
+        model-viewer {
+            width: 100%;
+            height: 400px;
+            --poster-color: transparent;
+        }
+        @media (min-width: 768px) {
+            model-viewer {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-slate-900 hover:text-blue-600 transition-colors">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i> Voltar
+            </a>
+            <span class="font-display font-bold text-ufu-blue hidden md:block">Jovens Programadores</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Animation -->
+    <header class="relative bg-blue-600 text-white pt-32 pb-12 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <!-- Decorative Circle -->
+        <div class="absolute top-10 right-10 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse"></div>
+        <div class="absolute bottom-10 left-10 w-64 h-64 bg-cyan-400 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 animate-fade-in-up order-2 md:order-1">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-800/50 border border-blue-400/30 text-blue-100 text-xs font-bold uppercase tracking-wide mb-4">
+                    <i data-lucide="globe" class="w-4 h-4"></i> Front-end Moderno
+                </div>
+                <h1 class="text-5xl md:text-6xl font-display font-bold mb-4">Desenvolvimento Web</h1>
+                <p class="text-xl text-blue-100 max-w-xl leading-relaxed">
+                    A internet é o seu palco. Aprenda a criar sites responsivos, interfaces interativas e tire suas ideias do papel com HTML, CSS e JavaScript.
+                </p>
+                <div class="mt-8 flex gap-4">
+                    <a href="#inscricao" class="px-6 py-3 bg-white text-blue-600 font-bold rounded-lg shadow-lg hover:bg-blue-50 transition-colors">
+                        Garantir Vaga
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 3D Model Area -->
+            <div class="order-1 md:order-2 w-full md:w-1/2 flex justify-center h-[400px] md:h-[500px] relative">
+                <!-- Modelo 3D Interativo - Astronauta (Representando navegar na web/espaço) -->
+                <model-viewer 
+                    src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
+                    poster="https://cdn-icons-png.flaticon.com/512/1005/1005141.png"
+                    alt="Astronauta da Web" 
+                    auto-rotate 
+                    camera-controls 
+                    shadow-intensity="1"
+                    exposure="1"
+                    camera-orbit="-45deg 75deg 105%"
+                    style="background-color: transparent;"
+                >
+                    <div class="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm pointer-events-none">
+                        Explore o Web Space
+                    </div>
+                </model-viewer>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="grid lg:grid-cols-3 gap-12">
+            
+            <!-- Left Column: Content -->
+            <div class="lg:col-span-2 space-y-16">
+                
+                <!-- Intro -->
+                <section class="reveal">
+                    <h2 class="text-3xl font-display font-bold text-slate-900 mb-6">Domine a Tríade da Web</h2>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Todo site na internet é construído sobre três pilares fundamentais. Neste curso, você vai do bloco de notas ao seu primeiro site publicado, aprendendo as tecnologias que o mercado exige.
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-blue-400 transition-colors">
+                            <i data-lucide="layout" class="w-8 h-8 text-orange-500 mx-auto mb-2"></i>
+                            <span class="font-bold text-slate-800 block">Estrutura</span>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-blue-400 transition-colors">
+                            <i data-lucide="palette" class="w-8 h-8 text-blue-500 mx-auto mb-2"></i>
+                            <span class="font-bold text-slate-800 block">Estilo</span>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-blue-400 transition-colors">
+                            <i data-lucide="zap" class="w-8 h-8 text-yellow-500 mx-auto mb-2"></i>
+                            <span class="font-bold text-slate-800 block">Interação</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Planejamento / Syllabus (Timeline) -->
+                <section class="reveal">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="p-2 bg-blue-100 text-blue-600 rounded-lg"><i data-lucide="map" class="w-6 h-6"></i></div>
+                        <h2 class="text-2xl font-display font-bold text-slate-900">Jornada do Desenvolvedor</h2>
+                    </div>
+
+                    <div class="relative border-l-2 border-blue-200 ml-3 space-y-12">
+                        <!-- Módulo 1 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-blue-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Módulo 1: O esqueleto (HTML5)</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 1-4</p>
+                            <p class="text-slate-600">Tags semânticas, formulários, tabelas e estruturação de conteúdo para SEO. Construção da primeira página estática.</p>
+                        </div>
+                        
+                        <!-- Módulo 2 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-blue-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Módulo 2: A maquiagem (CSS3)</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 5-10</p>
+                            <p class="text-slate-600">Cores, tipografia, espaçamentos (Box Model). Layouts modernos com Flexbox e CSS Grid. Responsividade para celulares (Media Queries).</p>
+                        </div>
+
+                        <!-- Módulo 3 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-blue-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Módulo 3: O cérebro (JavaScript)</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 11-16</p>
+                            <p class="text-slate-600">Manipulação do DOM (alterar elementos na tela), eventos de clique, validação de formulários e criação de menus interativos.</p>
+                        </div>
+
+                        <!-- Módulo 4 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-blue-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Projeto Final: Portfólio Pessoal</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 17-20</p>
+                            <p class="text-slate-600">Desenvolvimento completo de um site pessoal para apresentar seus projetos. Hospedagem gratuita no GitHub Pages.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gallery / Slider (Swiper.js) -->
+                <section class="reveal bg-slate-900 p-8 rounded-2xl -mx-4 md:mx-0 shadow-2xl relative overflow-hidden">
+                    <!-- Background Decoration -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+                    
+                    <div class="flex justify-between items-end mb-6 relative z-10">
+                        <div>
+                            <h2 class="text-2xl font-display font-bold text-white">Interfaces Criadas</h2>
+                            <p class="text-slate-400 text-sm">Exemplos do que você será capaz de fazer.</p>
+                        </div>
+                        <div class="flex gap-2">
+                             <!-- Swiper nav buttons -->
+                        </div>
+                    </div>
+
+                    <!-- Swiper -->
+                    <div class="swiper mySwiper relative z-10 pb-10">
+                        <div class="swiper-wrapper">
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="layout-template" class="w-12 h-12 text-slate-500 group-hover:text-blue-400 transition-colors"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">Landing Page</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Marketing Digital</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="shopping-cart" class="w-12 h-12 text-slate-500 group-hover:text-green-400 transition-colors"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">Grid de E-commerce</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Layout Responsivo</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="user-circle" class="w-12 h-12 text-slate-500 group-hover:text-purple-400 transition-colors"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">Blog Pessoal</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Tipografia e Leitura</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <!-- Slide 4 -->
+                             <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="smartphone" class="w-12 h-12 text-slate-500 group-hover:text-orange-400 transition-colors"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">App Mobile Web</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Design Mobile-First</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </section>
+
+                <!-- Professor Data -->
+                <section class="reveal bg-white border border-slate-200 rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-center md:items-start">
+                    <div class="w-24 h-24 rounded-full bg-blue-100 flex-shrink-0 overflow-hidden border-4 border-white shadow-lg">
+                        <div class="w-full h-full flex items-center justify-center bg-blue-200 text-blue-600">
+                            <!-- Placeholder avatar friendly -->
+                            <i data-lucide="user" class="w-12 h-12"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700">Professora Responsável</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Profa. Me. Juliana Souza</h3>
+                        <p class="text-slate-500 text-sm mb-4">Arquiteta de Software e Designer</p>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            "A web é a plataforma mais acessível do mundo. Meu foco é ensinar você a construir interfaces que não sejam apenas bonitas, mas que funcionem para todos, em qualquer dispositivo."
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                            <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column: Sidebar (Sticky) -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 space-y-6">
+                    <!-- Info Card -->
+                    <div class="bg-white rounded-xl shadow-lg border-t-4 border-blue-500 p-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <h3 class="font-bold text-slate-900 mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+                            Detalhes
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        </h3>
+                        
+                        <div class="space-y-5">
+                            <div class="flex gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">Público Alvo</span>
+                                    <span class="font-medium text-slate-800">Ensino Médio e Comunidade</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">Carga Horária</span>
+                                    <span class="font-medium text-slate-800">80 Horas (2 Semestres)</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">Local</span>
+                                    <span class="font-medium text-slate-800">Laboratório Web - Bloco C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="index.html#inscricao" class="block w-full py-4 bg-blue-600 text-white text-center font-bold rounded-xl mt-8 hover:bg-blue-700 shadow-lg hover:shadow-blue-500/30 transition-all transform hover:-translate-y-1">
+                            Verificar Edital
+                        </a>
+                        <p class="text-xs text-center text-slate-400 mt-3">Recomendável inglês básico para leitura.</p>
+                    </div>
+
+                    <!-- Material Support -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl relative overflow-hidden">
+                        <i data-lucide="server" class="absolute -bottom-4 -right-4 w-24 h-24 text-slate-800"></i>
+                        <h4 class="font-bold mb-2 relative z-10">Hospedagem Grátis</h4>
+                        <p class="text-sm text-slate-400 relative z-10">
+                            Ensinamos como colocar seu site no ar gratuitamente usando GitHub Pages e Netlify.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Initialize Swiper
+        const swiper = new Swiper(".mySwiper", {
+            slidesPerView: "auto",
+            spaceBetween: 20,
+            grabCursor: true,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: "auto",
+                },
+            },
+        });
+    </script>
+</body>
+</html>

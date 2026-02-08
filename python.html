@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="pt-br" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Python | UFU</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<script src="https://unpkg.com/lucide@latest"></script>
+
+		<!-- Swiper CSS -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+		/>
+
+		<!-- Model Viewer for 3D Objects -->
+		<script
+			type="module"
+			src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"
+		></script>
+
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: {
+							sans: ["Inter", "sans-serif"],
+							display: ["Space Grotesk", "sans-serif"],
+						},
+						colors: { ufu: { blue: "#005c9e", dark: "#003b66" } },
+						animation: {
+							float: "float 6s ease-in-out infinite",
+							"fade-in-up": "fadeInUp 0.8s ease-out forwards",
+						},
+						keyframes: {
+							float: {
+								"0%, 100%": { transform: "translateY(0)" },
+								"50%": { transform: "translateY(-15px)" },
+							},
+							fadeInUp: {
+								"0%": {
+									opacity: "0",
+									transform: "translateY(20px)",
+								},
+								"100%": {
+									opacity: "1",
+									transform: "translateY(0)",
+								},
+							},
+						},
+					},
+				},
+			};
+		</script>
+		<style>
+			.reveal {
+				opacity: 0;
+				transform: translateY(30px);
+				transition: all 0.8s ease-out;
+			}
+			.reveal.active {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			/* Swiper Customization */
+			.swiper-button-next,
+			.swiper-button-prev {
+				color: #fff;
+				background: rgba(255, 255, 255, 0.1);
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+				backdrop-filter: blur(4px);
+			}
+			.swiper-button-next:after,
+			.swiper-button-prev:after {
+				font-size: 18px;
+				font-weight: bold;
+			}
+			.swiper-pagination-bullet {
+				background: #fff;
+				opacity: 0.5;
+			}
+			.swiper-pagination-bullet-active {
+				opacity: 1;
+				background: #eab308; /* yellow-500 */
+			}
+
+			/* Model Viewer Customization */
+			model-viewer {
+				width: 100%;
+				height: 400px;
+				--poster-color: transparent;
+			}
+			@media (min-width: 768px) {
+				model-viewer {
+					height: 500px;
+				}
+			}
+		</style>
+	</head>
+	<body class="font-sans text-slate-600 bg-slate-50">
+		<!-- Navigation -->
+		<nav class="bg-white border-b border-slate-200 fixed w-full z-50">
+			<div
+				class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between"
+			>
+				<a
+					href="index.html"
+					class="flex items-center gap-2 font-bold text-slate-900 hover:text-yellow-600 transition-colors"
+				>
+					<i data-lucide="arrow-left" class="w-5 h-5"></i> Voltar
+				</a>
+				<span
+					class="font-display font-bold text-ufu-blue hidden md:block"
+					>Jovens Programadores</span
+				>
+			</div>
+		</nav>
+
+		<!-- Hero Section with Animation -->
+		<header
+			class="relative bg-yellow-500 text-white pt-32 pb-12 overflow-hidden"
+		>
+			<div
+				class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"
+			></div>
+			<!-- Decorative Circle -->
+			<div
+				class="absolute top-10 right-10 w-96 h-96 bg-yellow-400 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse"
+			></div>
+			<div
+				class="absolute bottom-10 left-10 w-64 h-64 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20"
+			></div>
+
+			<div
+				class="max-w-7xl mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center gap-12"
+			>
+				<div class="flex-1 animate-fade-in-up order-2 md:order-1">
+					<div
+						class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-700/30 border border-yellow-200/30 text-yellow-50 text-xs font-bold uppercase tracking-wide mb-4"
+					>
+						<i data-lucide="terminal" class="w-4 h-4"></i> Back-end
+						& Data Science
+					</div>
+					<h1
+						class="text-5xl md:text-6xl font-display font-bold mb-4"
+					>
+						Python
+					</h1>
+					<p class="text-xl text-yellow-50 max-w-xl leading-relaxed">
+						A linguagem mais popular do mundo. Simples para
+						iniciantes, poderosa para especialistas. Domine a lógica
+						de programação e a automação de tarefas.
+					</p>
+					<div class="mt-8 flex gap-4">
+						<a
+							href="#inscricao"
+							class="px-6 py-3 bg-white text-yellow-600 font-bold rounded-lg shadow-lg hover:bg-yellow-50 transition-colors"
+						>
+							Inscrever-se
+						</a>
+					</div>
+				</div>
+
+				<!-- 3D Model Area -->
+				<div
+					class="order-1 md:order-2 w-full md:w-1/2 flex justify-center h-[400px] md:h-[500px] relative"
+				>
+					<!-- Modelo 3D Interativo - Laptop representando código -->
+					<model-viewer
+						src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
+						alt="Laptop com código Python"
+						auto-rotate
+						camera-controls
+						shadow-intensity="1"
+						exposure="1"
+						camera-orbit="45deg 75deg 105%"
+						style="background-color: transparent"
+					>
+						<div
+							class="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm pointer-events-none"
+						>
+							Gire o ambiente de dev
+						</div>
+					</model-viewer>
+				</div>
+			</div>
+		</header>
+
+		<!-- Main Content Area -->
+		<div class="max-w-7xl mx-auto px-4 py-16">
+			<div class="grid lg:grid-cols-3 gap-12">
+				<!-- Left Column: Content -->
+				<div class="lg:col-span-2 space-y-16">
+					<!-- Intro -->
+					<section class="reveal">
+						<h2
+							class="text-3xl font-display font-bold text-slate-900 mb-6"
+						>
+							Por que aprender Python?
+						</h2>
+						<p class="text-lg text-slate-600 leading-relaxed">
+							Python é a linguagem da Inteligência Artificial, da
+							Ciência de Dados e da Automação. Sua sintaxe limpa
+							permite que você foque na resolução do problema, não
+							na complexidade do código.
+						</p>
+						<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+							<div
+								class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-yellow-400 transition-colors"
+							>
+								<i
+									data-lucide="database"
+									class="w-8 h-8 text-blue-500 mx-auto mb-2"
+								></i>
+								<span class="font-bold text-slate-800 block"
+									>Dados</span
+								>
+							</div>
+							<div
+								class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-yellow-400 transition-colors"
+							>
+								<i
+									data-lucide="bot"
+									class="w-8 h-8 text-green-500 mx-auto mb-2"
+								></i>
+								<span class="font-bold text-slate-800 block"
+									>Automação</span
+								>
+							</div>
+							<div
+								class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-yellow-400 transition-colors"
+							>
+								<i
+									data-lucide="server"
+									class="w-8 h-8 text-slate-500 mx-auto mb-2"
+								></i>
+								<span class="font-bold text-slate-800 block"
+									>Back-end</span
+								>
+							</div>
+						</div>
+					</section>
+
+					<!-- Planejamento / Syllabus (Timeline) -->
+					<section class="reveal">
+						<div class="flex items-center gap-3 mb-8">
+							<div
+								class="p-2 bg-yellow-100 text-yellow-600 rounded-lg"
+							>
+								<i
+									data-lucide="calendar-days"
+									class="w-6 h-6"
+								></i>
+							</div>
+							<h2
+								class="text-2xl font-display font-bold text-slate-900"
+							>
+								Ementa do Curso
+							</h2>
+						</div>
+
+						<div
+							class="relative border-l-2 border-yellow-200 ml-3 space-y-12"
+						>
+							<!-- Módulo 1 -->
+							<div class="relative pl-8 group">
+								<span
+									class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-yellow-500 group-hover:scale-125 transition-transform"
+								></span>
+								<h3 class="font-bold text-lg text-slate-900">
+									Módulo 1: Primeiros Passos
+								</h3>
+								<p class="text-sm text-slate-500 mb-2">
+									Semanas 1-4
+								</p>
+								<p class="text-slate-600">
+									Instalação do ambiente (VS Code), variáveis,
+									tipos de dados (int, float, str) e
+									operadores matemáticos. Entrada e saída de
+									dados.
+								</p>
+							</div>
+
+							<!-- Módulo 2 -->
+							<div class="relative pl-8 group">
+								<span
+									class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-yellow-500 group-hover:scale-125 transition-transform"
+								></span>
+								<h3 class="font-bold text-lg text-slate-900">
+									Módulo 2: Controle de Fluxo
+								</h3>
+								<p class="text-sm text-slate-500 mb-2">
+									Semanas 5-8
+								</p>
+								<p class="text-slate-600">
+									Tomada de decisão com <code>if/else</code> e
+									estruturas de repetição <code>for</code> e
+									<code>while</code>. Lógica booleana
+									aplicada.
+								</p>
+							</div>
+
+							<!-- Módulo 3 -->
+							<div class="relative pl-8 group">
+								<span
+									class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-yellow-500 group-hover:scale-125 transition-transform"
+								></span>
+								<h3 class="font-bold text-lg text-slate-900">
+									Módulo 3: Estruturas de Dados
+								</h3>
+								<p class="text-sm text-slate-500 mb-2">
+									Semanas 9-12
+								</p>
+								<p class="text-slate-600">
+									Dominando Listas, Tuplas e Dicionários. Como
+									manipular grandes conjuntos de informações
+									de forma eficiente.
+								</p>
+							</div>
+
+							<!-- Módulo 4 -->
+							<div class="relative pl-8 group">
+								<span
+									class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-yellow-500 group-hover:scale-125 transition-transform"
+								></span>
+								<h3 class="font-bold text-lg text-slate-900">
+									Projeto Final: Automação Real
+								</h3>
+								<p class="text-sm text-slate-500 mb-2">
+									Semanas 13-16
+								</p>
+								<p class="text-slate-600">
+									Desenvolvimento de um script que lê arquivos
+									(Excel/CSV), processa dados e gera um
+									relatório automático ou envia e-mails.
+								</p>
+							</div>
+						</div>
+					</section>
+
+					<!-- Gallery / Slider (Swiper.js) -->
+					<section
+						class="reveal bg-slate-900 p-8 rounded-2xl -mx-4 md:mx-0 shadow-2xl relative overflow-hidden"
+					>
+						<!-- Background Decoration -->
+						<div
+							class="absolute top-0 right-0 w-64 h-64 bg-yellow-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20"
+						></div>
+
+						<div
+							class="flex justify-between items-end mb-6 relative z-10"
+						>
+							<div>
+								<h2
+									class="text-2xl font-display font-bold text-white"
+								>
+									Projetos dos Alunos
+								</h2>
+								<p class="text-slate-400 text-sm">
+									Aplicações práticas desenvolvidas.
+								</p>
+							</div>
+							<div class="flex gap-2">
+								<!-- Swiper nav buttons -->
+							</div>
+						</div>
+
+						<!-- Swiper -->
+						<div class="swiper mySwiper relative z-10 pb-10">
+							<div class="swiper-wrapper">
+								<!-- Slide 1 -->
+								<div class="swiper-slide max-w-[320px]">
+									<div
+										class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab"
+									>
+										<div
+											class="h-40 bg-slate-700 flex items-center justify-center"
+										>
+											<i
+												data-lucide="calculator"
+												class="w-12 h-12 text-slate-500 group-hover:text-yellow-400 transition-colors"
+											></i>
+										</div>
+										<div class="p-4">
+											<h4 class="text-white font-bold">
+												Calculadora IMC
+											</h4>
+											<p
+												class="text-xs text-slate-400 mt-1"
+											>
+												Lógica Básica
+											</p>
+										</div>
+									</div>
+								</div>
+								<!-- Slide 2 -->
+								<div class="swiper-slide max-w-[320px]">
+									<div
+										class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab"
+									>
+										<div
+											class="h-40 bg-slate-700 flex items-center justify-center"
+										>
+											<i
+												data-lucide="gamepad-2"
+												class="w-12 h-12 text-slate-500 group-hover:text-green-400 transition-colors"
+											></i>
+										</div>
+										<div class="p-4">
+											<h4 class="text-white font-bold">
+												Jogo da Forca
+											</h4>
+											<p
+												class="text-xs text-slate-400 mt-1"
+											>
+												Manipulação de Strings
+											</p>
+										</div>
+									</div>
+								</div>
+								<!-- Slide 3 -->
+								<div class="swiper-slide max-w-[320px]">
+									<div
+										class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab"
+									>
+										<div
+											class="h-40 bg-slate-700 flex items-center justify-center"
+										>
+											<i
+												data-lucide="file-spreadsheet"
+												class="w-12 h-12 text-slate-500 group-hover:text-blue-400 transition-colors"
+											></i>
+										</div>
+										<div class="p-4">
+											<h4 class="text-white font-bold">
+												Leitor de CSV
+											</h4>
+											<p
+												class="text-xs text-slate-400 mt-1"
+											>
+												Análise de Dados
+											</p>
+										</div>
+									</div>
+								</div>
+								<!-- Slide 4 -->
+								<div class="swiper-slide max-w-[320px]">
+									<div
+										class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none group cursor-grab"
+									>
+										<div
+											class="h-40 bg-slate-700 flex items-center justify-center"
+										>
+											<i
+												data-lucide="bot"
+												class="w-12 h-12 text-slate-500 group-hover:text-purple-400 transition-colors"
+											></i>
+										</div>
+										<div class="p-4">
+											<h4 class="text-white font-bold">
+												Chatbot Simples
+											</h4>
+											<p
+												class="text-xs text-slate-400 mt-1"
+											>
+												Interação por Texto
+											</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="swiper-pagination"></div>
+							<div class="swiper-button-next"></div>
+							<div class="swiper-button-prev"></div>
+						</div>
+					</section>
+
+					<!-- Professor Data -->
+					<section
+						class="reveal bg-white border border-slate-200 rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-center md:items-start"
+					>
+						<div
+							class="w-24 h-24 rounded-full bg-yellow-100 flex-shrink-0 overflow-hidden border-4 border-white shadow-lg"
+						>
+							<div
+								class="w-full h-full flex items-center justify-center bg-yellow-200 text-yellow-600"
+							>
+								<!-- Placeholder avatar friendly -->
+								<i data-lucide="user" class="w-12 h-12"></i>
+							</div>
+						</div>
+						<div>
+							<div class="flex items-center gap-2 mb-2">
+								<span
+									class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-yellow-100 text-yellow-700"
+									>Professor Titular</span
+								>
+							</div>
+							<h3 class="text-xl font-bold text-slate-900">
+								Prof. Dr. Carlos Mendes
+							</h3>
+							<p class="text-slate-500 text-sm mb-4">
+								Cientista de Dados e Pesquisador
+							</p>
+							<p
+								class="text-slate-600 text-sm leading-relaxed mb-4"
+							>
+								"Python é como um canivete suíço digital. Meu
+								objetivo é ensinar você a usar essa ferramenta
+								para automatizar o tédio e focar na
+								criatividade."
+							</p>
+							<div class="flex gap-4">
+								<a
+									href="#"
+									class="text-slate-400 hover:text-yellow-600 transition-colors"
+									><i data-lucide="github" class="w-5 h-5"></i
+								></a>
+								<a
+									href="#"
+									class="text-slate-400 hover:text-yellow-600 transition-colors"
+									><i
+										data-lucide="linkedin"
+										class="w-5 h-5"
+									></i
+								></a>
+							</div>
+						</div>
+					</section>
+				</div>
+
+				<!-- Right Column: Sidebar (Sticky) -->
+				<div class="lg:col-span-1">
+					<div class="sticky top-24 space-y-6">
+						<!-- Info Card -->
+						<div
+							class="bg-white rounded-xl shadow-lg border-t-4 border-yellow-500 p-6 animate-fade-in-up"
+							style="animation-delay: 0.2s"
+						>
+							<h3
+								class="font-bold text-slate-900 mb-6 pb-4 border-b border-slate-100 flex items-center justify-between"
+							>
+								Detalhes
+								<span
+									class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
+								></span>
+							</h3>
+
+							<div class="space-y-5">
+								<div class="flex gap-3">
+									<div
+										class="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-600 flex-shrink-0"
+									>
+										<i
+											data-lucide="users"
+											class="w-5 h-5"
+										></i>
+									</div>
+									<div>
+										<span
+											class="block text-xs text-slate-400 font-bold uppercase"
+											>Público Alvo</span
+										>
+										<span class="font-medium text-slate-800"
+											>Ensino Médio e Superior</span
+										>
+									</div>
+								</div>
+
+								<div class="flex gap-3">
+									<div
+										class="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-600 flex-shrink-0"
+									>
+										<i
+											data-lucide="clock"
+											class="w-5 h-5"
+										></i>
+									</div>
+									<div>
+										<span
+											class="block text-xs text-slate-400 font-bold uppercase"
+											>Carga Horária</span
+										>
+										<span class="font-medium text-slate-800"
+											>60 Horas (Híbrido)</span
+										>
+									</div>
+								</div>
+
+								<div class="flex gap-3">
+									<div
+										class="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-600 flex-shrink-0"
+									>
+										<i
+											data-lucide="map-pin"
+											class="w-5 h-5"
+										></i>
+									</div>
+									<div>
+										<span
+											class="block text-xs text-slate-400 font-bold uppercase"
+											>Local</span
+										>
+										<span class="font-medium text-slate-800"
+											>Lab de Informática 2</span
+										>
+									</div>
+								</div>
+							</div>
+
+							<a
+								href="index.html#inscricao"
+								class="block w-full py-4 bg-yellow-500 text-white text-center font-bold rounded-xl mt-8 hover:bg-yellow-600 shadow-lg hover:shadow-yellow-500/30 transition-all transform hover:-translate-y-1"
+							>
+								Verificar Edital
+							</a>
+							<p class="text-xs text-center text-slate-400 mt-3">
+								Necessário conhecimentos básicos de informática.
+							</p>
+						</div>
+
+						<!-- Material Support -->
+						<div
+							class="bg-slate-900 text-white p-6 rounded-xl relative overflow-hidden"
+						>
+							<i
+								data-lucide="terminal"
+								class="absolute -bottom-4 -right-4 w-24 h-24 text-slate-800"
+							></i>
+							<h4 class="font-bold mb-2 relative z-10">
+								Softwares Livres
+							</h4>
+							<p class="text-sm text-slate-400 relative z-10">
+								Utilizamos ferramentas open-source. Você pode
+								continuar praticando em casa sem custos de
+								licença.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Swiper JS -->
+		<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+		<script>
+			lucide.createIcons();
+
+			// Reveal Animation Observer
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("active");
+						}
+					});
+				},
+				{ threshold: 0.1 },
+			);
+
+			document
+				.querySelectorAll(".reveal")
+				.forEach((el) => observer.observe(el));
+
+			// Initialize Swiper
+			const swiper = new Swiper(".mySwiper", {
+				slidesPerView: "auto",
+				spaceBetween: 20,
+				grabCursor: true,
+				pagination: {
+					el: ".swiper-pagination",
+					clickable: true,
+				},
+				navigation: {
+					nextEl: ".swiper-button-next",
+					prevEl: ".swiper-button-prev",
+				},
+				breakpoints: {
+					640: {
+						slidesPerView: 2,
+					},
+					1024: {
+						slidesPerView: "auto",
+					},
+				},
+			});
+		</script>
+	</body>
+</html>

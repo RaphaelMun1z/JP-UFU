@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnglishLab | UFU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Model Viewer for 3D Objects -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+                    colors: { ufu: { blue: '#005c9e', dark: '#003b66' } },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Swiper Customization */
+        .swiper-button-next, .swiper-button-prev {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .swiper-pagination-bullet {
+            background: #fff;
+            opacity: 0.5;
+        }
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: #4f46e5; /* indigo-600 */
+        }
+        
+        /* Model Viewer Customization */
+        model-viewer {
+            width: 100%;
+            height: 400px;
+            --poster-color: transparent;
+        }
+        @media (min-width: 768px) {
+            model-viewer {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i> Voltar
+            </a>
+            <span class="font-display font-bold text-ufu-blue hidden md:block">Jovens Programadores</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Animation -->
+    <header class="relative bg-indigo-600 text-white pt-32 pb-12 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <!-- Decorative Circle -->
+        <div class="absolute top-10 right-10 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 animate-fade-in-up order-2 md:order-1">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-800/50 border border-indigo-400/30 text-indigo-100 text-xs font-bold uppercase tracking-wide mb-4">
+                    <i data-lucide="globe" class="w-4 h-4"></i> Idiomas & Tech
+                </div>
+                <h1 class="text-5xl md:text-6xl font-display font-bold mb-4">EnglishLab</h1>
+                <p class="text-xl text-indigo-100 max-w-xl leading-relaxed">
+                    O código é universal, e a língua dele é o inglês. Domine a leitura técnica, documentação e comunicação global para impulsionar sua carreira.
+                </p>
+                <div class="mt-8 flex gap-4">
+                    <a href="#inscricao" class="px-6 py-3 bg-white text-indigo-600 font-bold rounded-lg shadow-lg hover:bg-indigo-50 transition-colors">
+                        Inscrever-se
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 3D Model Area -->
+            <div class="order-1 md:order-2 w-full md:w-1/2 flex justify-center h-[400px] md:h-[500px] relative">
+                <!-- Modelo 3D Interativo - Astronauta representando alcance global -->
+                <model-viewer 
+                    src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
+                    alt="Astronauta 3D" 
+                    auto-rotate 
+                    camera-controls 
+                    shadow-intensity="1"
+                    exposure="1"
+                    camera-orbit="45deg 55deg 105%"
+                    style="background-color: transparent;"
+                >
+                    <div class="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm pointer-events-none">
+                        Explore o modelo
+                    </div>
+                </model-viewer>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="max-w-7xl mx-auto px-4 py-16">
+        <div class="grid lg:grid-cols-3 gap-12">
+            
+            <!-- Left Column: Content -->
+            <div class="lg:col-span-2 space-y-16">
+                
+                <!-- Intro -->
+                <section class="reveal">
+                    <h2 class="text-3xl font-display font-bold text-slate-900 mb-6">Por que Inglês Instrumental?</h2>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Esqueça o "the book is on the table". Aqui focamos no inglês que você vai usar no dia a dia da programação: ler logs de erro, entender documentações oficiais e buscar soluções no Stack Overflow.
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-indigo-400 transition-colors">
+                            <i data-lucide="file-code" class="w-8 h-8 text-blue-500 mx-auto mb-2"></i>
+                            <span class="font-bold text-slate-800 block">Tech Docs</span>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-indigo-400 transition-colors">
+                            <i data-lucide="message-square" class="w-8 h-8 text-green-500 mx-auto mb-2"></i>
+                            <span class="font-bold text-slate-800 block">Comunicação</span>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm text-center hover:border-indigo-400 transition-colors">
+                            <i data-lucide="briefcase" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+                            <span class="font-bold text-slate-800 block">Carreira</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Planejamento / Syllabus (Timeline) -->
+                <section class="reveal">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="p-2 bg-indigo-100 text-indigo-600 rounded-lg"><i data-lucide="calendar-days" class="w-6 h-6"></i></div>
+                        <h2 class="text-2xl font-display font-bold text-slate-900">Trilha de Aprendizado</h2>
+                    </div>
+
+                    <div class="relative border-l-2 border-indigo-200 ml-3 space-y-12">
+                        <!-- Módulo 1 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-indigo-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Módulo 1: Vocabulário Técnico (Tech Vocabulary)</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 1-3</p>
+                            <p class="text-slate-600">Hardware, Software, Redes e Estruturas de Dados. Termos essenciais que não são traduzidos no mercado.</p>
+                        </div>
+                        
+                        <!-- Módulo 2 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-indigo-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Módulo 2: Leitura de Documentação (Reading Docs)</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 4-6</p>
+                            <p class="text-slate-600">Como ler a documentação do MDN, React, Python e interpretar mensagens de erro (Stack Traces) sem medo.</p>
+                        </div>
+
+                        <!-- Módulo 3 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-indigo-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Módulo 3: Boas Práticas (Clean Code in English)</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 7-8</p>
+                            <p class="text-slate-600">Nomeação de variáveis, funções e classes em inglês. Como escrever comentários e commits claros no GitHub.</p>
+                        </div>
+
+                        <!-- Módulo 4 -->
+                        <div class="relative pl-8 group">
+                            <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-indigo-500 group-hover:scale-125 transition-transform"></span>
+                            <h3 class="font-bold text-lg text-slate-900">Workshop: Preparação para Carreira</h3>
+                            <p class="text-sm text-slate-500 mb-2">Semanas 9-10</p>
+                            <p class="text-slate-600">Simulação de entrevista técnica básica, otimização de perfil no LinkedIn e criação de currículo bilíngue.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gallery / Slider (Swiper.js) -->
+                <section class="reveal bg-slate-900 p-8 rounded-2xl -mx-4 md:mx-0 shadow-2xl relative overflow-hidden">
+                    <!-- Background Decoration -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+                    
+                    <div class="flex justify-between items-end mb-6 relative z-10">
+                        <div>
+                            <h2 class="text-2xl font-display font-bold text-white">Atividades Práticas</h2>
+                            <p class="text-slate-400 text-sm">Projetos desenvolvidos em aula.</p>
+                        </div>
+                        <div class="flex gap-2">
+                             <!-- Swiper nav buttons -->
+                        </div>
+                    </div>
+
+                    <!-- Swiper -->
+                    <div class="swiper mySwiper relative z-10 pb-10">
+                        <div class="swiper-wrapper">
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="file-text" class="w-12 h-12 text-slate-500"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">Tradução de Docs</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Contribuição Open Source</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="github" class="w-12 h-12 text-slate-500"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">GitHub Profile</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Bio e Readme em Inglês</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="video" class="w-12 h-12 text-slate-500"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">Mock Interview</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Simulação de Entrevista</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <!-- Slide 4 -->
+                             <div class="swiper-slide max-w-[320px]">
+                                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 h-full select-none">
+                                    <div class="h-40 bg-slate-700 flex items-center justify-center">
+                                        <i data-lucide="code" class="w-12 h-12 text-slate-500"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="text-white font-bold">Code Review</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Comentários Técnicos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </section>
+
+                <!-- Professor Data -->
+                <section class="reveal bg-white border border-slate-200 rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-center md:items-start">
+                    <div class="w-24 h-24 rounded-full bg-slate-200 flex-shrink-0 overflow-hidden border-4 border-slate-50">
+                        <div class="w-full h-full flex items-center justify-center bg-slate-300 text-slate-500">
+                            <i data-lucide="user" class="w-12 h-12"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-ufu-blue">Docente Responsável</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Prof. Dra. Amanda Costa</h3>
+                        <p class="text-slate-500 text-sm mb-4">Linguística Aplicada à Tecnologia - UFU</p>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            "Não ensinamos inglês para passar em prova, ensinamos inglês para você resolver problemas reais. Se você sabe pedir ajuda em um fórum global, você não tem limites."
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-slate-400 hover:text-indigo-600 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                            <a href="#" class="text-slate-400 hover:text-indigo-600 transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column: Sidebar (Sticky) -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 space-y-6">
+                    <!-- Info Card -->
+                    <div class="bg-white rounded-xl shadow-lg border-t-4 border-indigo-500 p-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <h3 class="font-bold text-slate-900 mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+                            Detalhes
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        </h3>
+                        
+                        <div class="space-y-5">
+                            <div class="flex gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-500 flex-shrink-0">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">Público Alvo</span>
+                                    <span class="font-medium text-slate-800">Alunos de TI e Programação</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-500 flex-shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">Carga Horária</span>
+                                    <span class="font-medium text-slate-800">40 Horas (Intensivo)</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-500 flex-shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">Local</span>
+                                    <span class="font-medium text-slate-800">Sala Multimídia / Lab 3</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="index.html#inscricao" class="block w-full py-4 bg-indigo-600 text-white text-center font-bold rounded-xl mt-8 hover:bg-indigo-700 shadow-lg hover:shadow-indigo-500/30 transition-all transform hover:-translate-y-1">
+                            Verificar Edital
+                        </a>
+                        <p class="text-xs text-center text-slate-400 mt-3">Necessário conhecimento básico de lógica.</p>
+                    </div>
+
+                    <!-- Material Support -->
+                    <div class="bg-slate-900 text-white p-6 rounded-xl relative overflow-hidden">
+                        <i data-lucide="book-open" class="absolute -bottom-4 -right-4 w-24 h-24 text-slate-800"></i>
+                        <h4 class="font-bold mb-2 relative z-10">Material Digital</h4>
+                        <p class="text-sm text-slate-400 relative z-10">
+                            Acesso gratuito a glossários, templates de currículo e simulados de certificação técnica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Initialize Swiper
+        const swiper = new Swiper(".mySwiper", {
+            slidesPerView: "auto",
+            spaceBetween: 20,
+            grabCursor: true,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: "auto",
+                },
+            },
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="pt-br">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Resultados e Editais | UFU</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<script src="https://unpkg.com/lucide@latest"></script>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: {
+							sans: ["Inter", "sans-serif"],
+							display: ["Space Grotesk", "sans-serif"],
+						},
+						colors: {
+							ufu: {
+								blue: "#005c9e",
+								dark: "#003b66",
+								light: "#3385c6",
+							},
+						},
+					},
+				},
+			};
+		</script>
+	</head>
+	<body class="font-sans text-slate-600 bg-slate-50">
+		<!-- Navbar -->
+		<nav class="bg-white border-b border-slate-200 fixed w-full z-50">
+			<div
+				class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between"
+			>
+				<a
+					href="index.html"
+					class="flex items-center gap-2 font-bold text-slate-900 transition-opacity hover:opacity-80"
+				>
+					<i
+						data-lucide="arrow-left"
+						class="w-5 h-5 text-ufu-blue"
+					></i>
+					<span>Voltar ao Início</span>
+				</a>
+				<div class="flex items-center gap-4">
+					<span
+						class="font-display font-bold text-ufu-blue hidden md:block"
+						>Jovens Programadores</span
+					>
+					<div class="h-6 w-px bg-slate-300 hidden md:block"></div>
+					<span
+						class="text-sm font-bold text-slate-500 uppercase tracking-wider"
+						>Área do Candidato</span
+					>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Header Section -->
+		<header class="bg-ufu-blue text-white pt-32 pb-16">
+			<div class="max-w-7xl mx-auto px-4">
+				<div
+					class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+				>
+					<div>
+						<div
+							class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-800/50 border border-blue-400/30 text-blue-100 text-xs font-bold uppercase tracking-wide mb-4"
+						>
+							<i data-lucide="clipboard-list" class="w-4 h-4"></i>
+							Processo Seletivo 2026/1
+						</div>
+						<h1
+							class="text-3xl md:text-4xl font-display font-bold mb-2"
+						>
+							Editais e Resultados
+						</h1>
+						<p class="text-blue-100 text-lg max-w-2xl">
+							Acompanhe aqui as publicações oficiais, listas de
+							classificados e convocações para matrícula.
+						</p>
+					</div>
+					<div
+						class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20"
+					>
+						<p
+							class="text-xs text-blue-200 font-bold uppercase mb-1"
+						>
+							Status Atual
+						</p>
+						<div class="flex items-center gap-2">
+							<span class="relative flex h-3 w-3">
+								<span
+									class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+								></span>
+								<span
+									class="relative inline-flex rounded-full h-3 w-3 bg-green-500"
+								></span>
+							</span>
+							<span class="font-bold text-white"
+								>Matrículas Abertas</span
+							>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- Main Content -->
+		<main class="max-w-7xl mx-auto px-4 py-12 -mt-8 relative z-10">
+			<!-- Alerts/Notices -->
+			<div
+				class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg shadow-sm mb-12 flex items-start gap-3"
+			>
+				<i
+					data-lucide="alert-circle"
+					class="w-6 h-6 text-yellow-600 flex-shrink-0 mt-0.5"
+				></i>
+				<div>
+					<h3 class="font-bold text-yellow-800">
+						Atenção aos Prazos de Matrícula
+					</h3>
+					<p class="text-sm text-yellow-700 mt-1">
+						Os candidatos convocados na 1ª chamada devem realizar a
+						confirmação de matrícula presencialmente no campus até o
+						dia <strong>20/02/2026</strong>. O não comparecimento
+						acarretará na perda da vaga.
+					</p>
+				</div>
+			</div>
+
+			<div class="grid lg:grid-cols-3 gap-8">
+				<!-- Left Column: Document Lists -->
+				<div class="lg:col-span-2 space-y-10">
+					<!-- Group: Cursos Infantis -->
+					<div>
+						<h2
+							class="flex items-center gap-2 text-xl font-bold text-slate-800 mb-6 pb-2 border-b border-slate-200"
+						>
+							<i
+								data-lucide="smile"
+								class="w-5 h-5 text-pink-500"
+							></i>
+							Cursos Infantis e Robótica
+						</h2>
+						<div class="grid md:grid-cols-2 gap-4">
+							<!-- Result Card -->
+							<div
+								class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 hover:border-pink-300 transition-colors"
+							>
+								<div
+									class="flex justify-between items-start mb-3"
+								>
+									<h3 class="font-bold text-slate-900">
+										Tech Kids
+									</h3>
+									<span
+										class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase"
+										>Publicado</span
+									>
+								</div>
+								<ul class="space-y-2 text-sm">
+									<li>
+										<a
+											href="#"
+											class="flex items-center justify-between group p-2 rounded hover:bg-slate-50 transition-colors"
+										>
+											<span
+												class="text-slate-600 group-hover:text-ufu-blue flex items-center gap-2"
+											>
+												<i
+													data-lucide="file-check"
+													class="w-4 h-4 text-green-500"
+												></i>
+												1ª Chamada
+											</span>
+											<i
+												data-lucide="download"
+												class="w-4 h-4 text-slate-300 group-hover:text-ufu-blue"
+											></i>
+										</a>
+									</li>
+									<li>
+										<a
+											href="#"
+											class="flex items-center justify-between group p-2 rounded hover:bg-slate-50 transition-colors"
+										>
+											<span
+												class="text-slate-600 group-hover:text-ufu-blue flex items-center gap-2"
+											>
+												<i
+													data-lucide="file-text"
+													class="w-4 h-4 text-slate-400"
+												></i>
+												Lista de Espera
+											</span>
+											<i
+												data-lucide="download"
+												class="w-4 h-4 text-slate-300 group-hover:text-ufu-blue"
+											></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+
+							<!-- Result Card -->
+							<div
+								class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 hover:border-red-300 transition-colors"
+							>
+								<div
+									class="flex justify-between items-start mb-3"
+								>
+									<h3 class="font-bold text-slate-900">
+										Robótica
+									</h3>
+									<span
+										class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase"
+										>Publicado</span
+									>
+								</div>
+								<ul class="space-y-2 text-sm">
+									<li>
+										<a
+											href="#"
+											class="flex items-center justify-between group p-2 rounded hover:bg-slate-50 transition-colors"
+										>
+											<span
+												class="text-slate-600 group-hover:text-ufu-blue flex items-center gap-2"
+											>
+												<i
+													data-lucide="file-check"
+													class="w-4 h-4 text-green-500"
+												></i>
+												1ª Chamada
+											</span>
+											<i
+												data-lucide="download"
+												class="w-4 h-4 text-slate-300 group-hover:text-ufu-blue"
+											></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- Group: Cursos Jovens/Adultos -->
+					<div>
+						<h2
+							class="flex items-center gap-2 text-xl font-bold text-slate-800 mb-6 pb-2 border-b border-slate-200"
+						>
+							<i
+								data-lucide="code"
+								class="w-5 h-5 text-ufu-blue"
+							></i>
+							Programação e Desenvolvimento
+						</h2>
+						<div class="grid md:grid-cols-2 gap-4">
+							<!-- Result Card -->
+							<div
+								class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 hover:border-yellow-300 transition-colors"
+							>
+								<div
+									class="flex justify-between items-start mb-3"
+								>
+									<h3 class="font-bold text-slate-900">
+										Python
+									</h3>
+									<span
+										class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase"
+										>Publicado</span
+									>
+								</div>
+								<ul class="space-y-2 text-sm">
+									<li>
+										<a
+											href="#"
+											class="flex items-center justify-between group p-2 rounded hover:bg-slate-50 transition-colors"
+										>
+											<span
+												class="text-slate-600 group-hover:text-ufu-blue flex items-center gap-2"
+											>
+												<i
+													data-lucide="file-check"
+													class="w-4 h-4 text-green-500"
+												></i>
+												1ª Chamada
+											</span>
+											<i
+												data-lucide="download"
+												class="w-4 h-4 text-slate-300 group-hover:text-ufu-blue"
+											></i>
+										</a>
+									</li>
+									<li>
+										<a
+											href="#"
+											class="flex items-center justify-between group p-2 rounded hover:bg-slate-50 transition-colors"
+										>
+											<span
+												class="text-slate-600 group-hover:text-ufu-blue flex items-center gap-2"
+											>
+												<i
+													data-lucide="file-text"
+													class="w-4 h-4 text-slate-400"
+												></i>
+												Lista de Espera
+											</span>
+											<i
+												data-lucide="download"
+												class="w-4 h-4 text-slate-300 group-hover:text-ufu-blue"
+											></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+
+							<!-- Result Card -->
+							<div
+								class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 hover:border-blue-300 transition-colors"
+							>
+								<div
+									class="flex justify-between items-start mb-3"
+								>
+									<h3 class="font-bold text-slate-900">
+										Web Design
+									</h3>
+									<span
+										class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded uppercase"
+										>Em Análise</span
+									>
+								</div>
+								<p class="text-sm text-slate-500 italic py-2">
+									Resultado previsto para 18/02/2026.
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Example Table: Quick View -->
+					<div
+						class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden"
+					>
+						<div
+							class="p-6 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row justify-between sm:items-center gap-4"
+						>
+							<div>
+								<h3 class="font-bold text-slate-800">
+									Prévia: Últimos Convocados
+								</h3>
+								<p class="text-xs text-slate-500">
+									Curso: Programação Python (Lista Parcial)
+								</p>
+							</div>
+							<button
+								class="text-xs font-bold text-ufu-blue hover:underline flex items-center gap-1"
+							>
+								Ver lista completa
+								<i
+									data-lucide="arrow-right"
+									class="w-3 h-3"
+								></i>
+							</button>
+						</div>
+						<div class="overflow-x-auto">
+							<table class="w-full text-sm text-left">
+								<thead
+									class="bg-slate-50 text-slate-500 uppercase font-bold text-xs"
+								>
+									<tr>
+										<th class="px-6 py-3 w-20">Class.</th>
+										<th class="px-6 py-3">
+											Nome do Candidato
+										</th>
+										<th class="px-6 py-3">Situação</th>
+									</tr>
+								</thead>
+								<tbody class="divide-y divide-slate-100">
+									<tr class="hover:bg-slate-50">
+										<td
+											class="px-6 py-3 font-bold text-slate-900"
+										>
+											1º
+										</td>
+										<td class="px-6 py-3">
+											Ana Beatriz Silva
+										</td>
+										<td class="px-6 py-3">
+											<span
+												class="text-green-600 font-bold text-xs bg-green-50 px-2 py-1 rounded-full"
+												>Convocado</span
+											>
+										</td>
+									</tr>
+									<tr class="hover:bg-slate-50">
+										<td
+											class="px-6 py-3 font-bold text-slate-900"
+										>
+											2º
+										</td>
+										<td class="px-6 py-3">
+											Carlos Eduardo Souza
+										</td>
+										<td class="px-6 py-3">
+											<span
+												class="text-green-600 font-bold text-xs bg-green-50 px-2 py-1 rounded-full"
+												>Convocado</span
+											>
+										</td>
+									</tr>
+									<tr class="hover:bg-slate-50">
+										<td
+											class="px-6 py-3 font-bold text-slate-900"
+										>
+											3º
+										</td>
+										<td class="px-6 py-3">
+											Fernanda Oliveira
+										</td>
+										<td class="px-6 py-3">
+											<span
+												class="text-green-600 font-bold text-xs bg-green-50 px-2 py-1 rounded-full"
+												>Convocado</span
+											>
+										</td>
+									</tr>
+									<tr class="hover:bg-slate-50">
+										<td
+											class="px-6 py-3 font-bold text-slate-900"
+										>
+											4º
+										</td>
+										<td class="px-6 py-3">
+											Gabriel Martins
+										</td>
+										<td class="px-6 py-3">
+											<span
+												class="text-green-600 font-bold text-xs bg-green-50 px-2 py-1 rounded-full"
+												>Convocado</span
+											>
+										</td>
+									</tr>
+									<tr class="hover:bg-slate-50">
+										<td
+											class="px-6 py-3 font-bold text-slate-900"
+										>
+											5º
+										</td>
+										<td class="px-6 py-3">Julia Pereira</td>
+										<td class="px-6 py-3">
+											<span
+												class="text-orange-600 font-bold text-xs bg-orange-50 px-2 py-1 rounded-full"
+												>Aguardando</span
+											>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<!-- Right Column: Sidebar -->
+				<div class="space-y-6">
+					<!-- Edital Box -->
+					<div
+						class="bg-white p-6 rounded-xl shadow-sm border border-slate-200"
+					>
+						<h3 class="font-bold text-slate-900 mb-4">
+							Edital de Abertura
+						</h3>
+						<p class="text-sm text-slate-500 mb-4">
+							Documento oficial com todas as regras do processo
+							seletivo 2026/1.
+						</p>
+						<a
+							href="#"
+							class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg hover:bg-ufu-blue hover:text-white transition-all group"
+						>
+							<div
+								class="bg-white p-2 rounded shadow-sm group-hover:bg-white/20"
+							>
+								<i
+									data-lucide="file-text"
+									class="w-5 h-5 text-red-500 group-hover:text-white"
+								></i>
+							</div>
+							<div class="text-sm font-medium">
+								Baixar Edital Completo
+								<span class="block text-[10px] opacity-70"
+									>PDF • 2.5 MB</span
+								>
+							</div>
+						</a>
+					</div>
+
+					<!-- Links Uteis -->
+					<div
+						class="bg-slate-50 p-6 rounded-xl border border-slate-200"
+					>
+						<h3
+							class="font-bold text-slate-900 mb-4 text-sm uppercase tracking-wide"
+						>
+							Links Úteis
+						</h3>
+						<ul class="space-y-3 text-sm">
+							<li>
+								<a
+									href="#"
+									class="flex items-center gap-2 text-slate-600 hover:text-ufu-blue hover:translate-x-1 transition-all"
+								>
+									<i
+										data-lucide="chevron-right"
+										class="w-4 h-4 text-slate-400"
+									></i>
+									Como fazer matrícula
+								</a>
+							</li>
+							<li>
+								<a
+									href="#"
+									class="flex items-center gap-2 text-slate-600 hover:text-ufu-blue hover:translate-x-1 transition-all"
+								>
+									<i
+										data-lucide="chevron-right"
+										class="w-4 h-4 text-slate-400"
+									></i>
+									Documentos exigidos
+								</a>
+							</li>
+							<li>
+								<a
+									href="#"
+									class="flex items-center gap-2 text-slate-600 hover:text-ufu-blue hover:translate-x-1 transition-all"
+								>
+									<i
+										data-lucide="chevron-right"
+										class="w-4 h-4 text-slate-400"
+									></i>
+									Política de Cotas
+								</a>
+							</li>
+						</ul>
+					</div>
+
+					<!-- Contact Box -->
+					<div class="bg-ufu-dark text-white p-6 rounded-xl">
+						<h3 class="font-bold mb-2">Dúvidas?</h3>
+						<p class="text-sm text-blue-200 mb-4">
+							Entre em contato com a secretaria do projeto.
+						</p>
+						<a
+							href="mailto:jovensprogramadores@ufu.br"
+							class="text-sm font-bold flex items-center gap-2 hover:text-yellow-400 transition-colors"
+						>
+							<i data-lucide="mail" class="w-4 h-4"></i>
+							jovensprogramadores@ufu.br
+						</a>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer
+			class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-12"
+		>
+			<div class="max-w-7xl mx-auto px-4 text-center text-xs">
+				<p class="mb-2">
+					Jovens Programadores - Universidade Federal de Uberlândia
+				</p>
+				&copy; 2026 UFU. Todos os direitos reservados.
+			</div>
+		</footer>
+
+		<script>
+			lucide.createIcons();
+		</script>
+	</body>
+</html>
